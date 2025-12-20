@@ -6,8 +6,9 @@ import { MonthSelector, Month } from "@/components/ui/month-selector";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Download, Share2, Copy, Sparkles, Facebook, Instagram, Youtube, Twitter } from "lucide-react";
+import { Download, Copy, Sparkles, Facebook, Instagram, Youtube, Twitter, Check } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useToast } from "@/hooks/use-toast";
 import heroBg from "@assets/generated_images/abstract_industrial_blueprint_background.png";
 
 type Platform = "facebook" | "instagram" | "tiktok" | "youtube" | "x" | "twitter";
@@ -53,6 +54,51 @@ const platformColors: Record<Platform, string> = {
   x: "bg-black",
   twitter: "bg-black",
 };
+
+function CopyButton({ post, weekNum }: { post: SocialPost; weekNum: string }) {
+  const [copied, setCopied] = useState(false);
+  const { toast } = useToast();
+
+  const handleCopy = async () => {
+    const textToCopy = `${post.title}\n\n${post.content}\n\n${post.hashtags.join(" ")}`;
+    
+    try {
+      await navigator.clipboard.writeText(textToCopy);
+      setCopied(true);
+      toast({
+        title: "Copied!",
+        description: `${platformLabels[post.platform]} post copied to clipboard`,
+      });
+      setTimeout(() => setCopied(false), 2000);
+    } catch (err) {
+      toast({
+        title: "Copy failed",
+        description: "Please try again",
+        variant: "destructive",
+      });
+    }
+  };
+
+  return (
+    <Button 
+      variant="outline" 
+      size="sm" 
+      className="w-full hover:border-primary hover:text-primary text-xs" 
+      onClick={handleCopy}
+      data-testid={`button-copy-${post.platform}-week${weekNum}`}
+    >
+      {copied ? (
+        <>
+          <Check className="mr-1 h-3 w-3 text-green-500" /> Copied!
+        </>
+      ) : (
+        <>
+          <Copy className="mr-1 h-3 w-3" /> Copy Post
+        </>
+      )}
+    </Button>
+  );
+}
 
 export default function Home() {
   const [selectedTrade, setSelectedTrade] = useState<Trade>("hvac");
@@ -374,14 +420,9 @@ export default function Home() {
                                   </div>
                                 )}
 
-                                {/* Action Buttons */}
-                                <div className="flex gap-2 mt-4 pt-4 border-t border-border">
-                                  <Button variant="outline" size="sm" className="flex-1 hover:border-primary hover:text-primary text-xs" data-testid={`button-copy-${post.platform}-week${weekNum}`}>
-                                    <Copy className="mr-1 h-3 w-3" /> Copy
-                                  </Button>
-                                  <Button variant="outline" size="sm" className="flex-1 hover:border-primary hover:text-primary text-xs" data-testid={`button-schedule-${post.platform}-week${weekNum}`}>
-                                    <Share2 className="mr-1 h-3 w-3" /> Schedule
-                                  </Button>
+                                {/* Copy Button */}
+                                <div className="mt-4 pt-4 border-t border-border">
+                                  <CopyButton post={post} weekNum={weekNum} />
                                 </div>
                               </CardContent>
                             </Card>
