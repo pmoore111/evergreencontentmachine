@@ -253,7 +253,7 @@ export default function Home() {
             {!hasContent && (
               <>
                 <div className="w-full h-px bg-border" />
-                <div className="flex justify-center pt-4">
+                <div className="flex flex-col items-center pt-4 gap-3">
                   <Button 
                     size="lg" 
                     onClick={handleGenerateContent}
@@ -273,6 +273,7 @@ export default function Home() {
                       </>
                     )}
                   </Button>
+                  <p className="text-xs text-muted-foreground">Powered by ContractorMax</p>
                 </div>
               </>
             )}
