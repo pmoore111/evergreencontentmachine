@@ -85,7 +85,7 @@ export function MonthSelector({ quarter, selected, onSelect }: MonthSelectorProp
               alt={`${month} - ${MONTH_THEMES[month]}`}
               className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/30" />
             
             <div className="absolute bottom-0 left-0 right-0 p-4">
               <div className="flex items-center justify-between">
