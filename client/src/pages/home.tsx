@@ -6,12 +6,12 @@ import { MonthSelector, Month } from "@/components/ui/month-selector";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Download, Copy, Sparkles, Facebook, Instagram, Youtube, Twitter, Check } from "lucide-react";
+import { Download, Copy, Sparkles, Facebook, Instagram, Youtube, Twitter, Check, Linkedin, BookOpen } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useToast } from "@/hooks/use-toast";
 import heroBg from "@assets/generated_images/abstract_industrial_blueprint_background.png";
 
-type Platform = "facebook" | "instagram" | "tiktok" | "youtube" | "x" | "twitter";
+type Platform = "facebook" | "facebook_stories" | "instagram" | "tiktok" | "youtube" | "youtube_shorts" | "x" | "twitter" | "linkedin";
 
 interface SocialPost {
   id: number;
@@ -30,29 +30,38 @@ interface SocialPost {
 
 const platformIcons: Record<Platform, React.ReactNode> = {
   facebook: <Facebook className="h-4 w-4" />,
+  facebook_stories: <BookOpen className="h-4 w-4" />,
   instagram: <Instagram className="h-4 w-4" />,
   tiktok: <Sparkles className="h-4 w-4" />,
   youtube: <Youtube className="h-4 w-4" />,
+  youtube_shorts: <Youtube className="h-4 w-4" />,
   x: <Twitter className="h-4 w-4" />,
   twitter: <Twitter className="h-4 w-4" />,
+  linkedin: <Linkedin className="h-4 w-4" />,
 };
 
 const platformLabels: Record<Platform, string> = {
   facebook: "Facebook",
+  facebook_stories: "FB Stories",
   instagram: "Instagram",
   tiktok: "TikTok",
   youtube: "YouTube",
+  youtube_shorts: "YT Shorts",
   x: "X (Twitter)",
   twitter: "X (Twitter)",
+  linkedin: "LinkedIn",
 };
 
 const platformColors: Record<Platform, string> = {
   facebook: "bg-blue-600",
+  facebook_stories: "bg-blue-500",
   instagram: "bg-pink-600",
   tiktok: "bg-[#25F4EE]",
   youtube: "bg-red-600",
+  youtube_shorts: "bg-red-500",
   x: "bg-black",
   twitter: "bg-black",
+  linkedin: "bg-[#0A66C2]",
 };
 
 function CopyButton({ post, weekNum }: { post: SocialPost; weekNum: string }) {
@@ -453,7 +462,7 @@ export default function Home() {
                       <p className="text-sm text-muted-foreground uppercase tracking-wide">Month</p>
                     </div>
                     <div>
-                      <div className="text-3xl font-heading font-bold text-primary" data-testid="stat-platforms-count">5</div>
+                      <div className="text-3xl font-heading font-bold text-primary" data-testid="stat-platforms-count">8</div>
                       <p className="text-sm text-muted-foreground uppercase tracking-wide">Platforms</p>
                     </div>
                   </div>

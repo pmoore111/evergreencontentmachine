@@ -52,7 +52,17 @@ export async function registerRoutes(
       // Generate content using OpenAI
       const prompt = `Generate 4 weeks of detailed social media content for ${trade} contractors for ${month} (${quarter}).
       
-For each of the 4 weeks, create 5 social media posts (one for each platform: Facebook, Instagram, TikTok, YouTube, X/Twitter).
+For each of the 4 weeks, create 8 social media posts (one for each platform: Facebook, Facebook Stories, Instagram, TikTok, YouTube, YouTube Shorts, X/Twitter, LinkedIn).
+
+Platform guidelines:
+- facebook: Regular feed posts with engaging content
+- facebook_stories: Short, vertical, ephemeral story content (24hr)
+- instagram: Visual-focused feed posts
+- tiktok: Trendy, short-form video content
+- youtube: Long-form educational/entertaining video content
+- youtube_shorts: Vertical short-form video (under 60 seconds)
+- x: Concise, punchy tweets
+- linkedin: Professional, business-focused content
 
 Each post should include:
 - Platform-specific title
