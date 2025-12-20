@@ -2,12 +2,37 @@ import { useState, useEffect } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { TradeSelector, Trade } from "@/components/ui/trade-selector";
 import { QuarterSelector, Quarter } from "@/components/ui/quarter-selector";
-import { getContent, ContentData } from "@/lib/content-generator";
+import { getContent, ContentData, Platform } from "@/lib/content-generator";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Download, Share2, Copy, Sparkles, ArrowRight } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Download, Share2, Copy, Sparkles, Facebook, Instagram, Linkedin, Youtube, Twitter } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import heroBg from "@assets/generated_images/abstract_industrial_blueprint_background.png";
+
+const platformIcons: Record<Platform, React.ReactNode> = {
+  facebook: <Facebook className="h-4 w-4" />,
+  instagram: <Instagram className="h-4 w-4" />,
+  tiktok: <Sparkles className="h-4 w-4" />,
+  youtube: <Youtube className="h-4 w-4" />,
+  x: <Twitter className="h-4 w-4" />,
+};
+
+const platformLabels: Record<Platform, string> = {
+  facebook: "Facebook",
+  instagram: "Instagram",
+  tiktok: "TikTok",
+  youtube: "YouTube",
+  x: "X (Twitter)",
+};
+
+const platformColors: Record<Platform, string> = {
+  facebook: "bg-blue-600",
+  instagram: "bg-pink-600",
+  tiktok: "bg-black",
+  youtube: "bg-red-600",
+  x: "bg-black",
+};
 
 export default function Home() {
   const [selectedTrade, setSelectedTrade] = useState<Trade>("hvac");
@@ -126,12 +151,19 @@ export default function Home() {
                     <CardTitle className="text-4xl md:text-5xl font-heading mb-4 text-white">
                       {content.campaignTitle}
                     </CardTitle>
+                    <div className="flex flex-wrap gap-2 mb-4">
+                      {content.months.map((month) => (
+                        <span key={month} className="text-sm bg-white/10 px-3 py-1 rounded-full border border-white/20">
+                          {month}
+                        </span>
+                      ))}
+                    </div>
                   </CardHeader>
                   <CardContent className="relative z-10">
-                    <p className="text-xl md:text-2xl text-white/90 font-light leading-relaxed max-w-4xl">
+                    <p className="text-xl md:text-2xl text-white/90 font-light leading-relaxed max-w-4xl mb-6">
                       {content.campaignDescription}
                     </p>
-                    <div className="mt-8 flex gap-4">
+                    <div className="flex gap-4">
                       <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-bold tracking-wide border-none">
                         <Download className="mr-2 h-4 w-4" /> Download Strategy PDF
                       </Button>
@@ -140,54 +172,135 @@ export default function Home() {
                 </Card>
               </div>
 
-              {/* Social Media Grid */}
+              {/* Weekly Social Media Content */}
               <div>
                 <div className="flex items-center gap-4 mb-8">
                    <div className="h-10 w-2 bg-secondary rounded-full" />
-                   <h2 className="text-3xl font-heading font-bold text-foreground">Social Media Content</h2>
+                   <h2 className="text-3xl font-heading font-bold text-foreground">Weekly Social Media Content</h2>
                 </div>
                 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  {content.posts.map((post, index) => (
-                    <motion.div
-                      key={index}
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: index * 0.1 }}
-                    >
-                      <Card className="h-full flex flex-col hover:shadow-lg transition-shadow duration-300 border-t-4 border-t-muted hover:border-t-primary group">
-                        <CardHeader>
-                          <div className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-2">Post Idea #{index + 1}</div>
-                          <CardTitle className="text-xl font-heading text-foreground group-hover:text-primary transition-colors">
-                            {post.title}
-                          </CardTitle>
-                        </CardHeader>
-                        <CardContent className="flex-1 flex flex-col gap-4">
-                          <p className="text-muted-foreground leading-relaxed">
-                            {post.description}
-                          </p>
-                          
-                          <div className="mt-auto pt-4 border-t border-border">
-                            <div className="bg-muted/50 p-3 rounded text-xs text-muted-foreground italic flex gap-2">
-                              <span className="font-bold not-italic">Visual:</span>
-                              {post.imagePrompt}
-                            </div>
-                          </div>
-                          
-                          <div className="flex gap-2 mt-4">
-                            <Button variant="outline" size="sm" className="flex-1 hover:border-primary hover:text-primary">
-                              <Copy className="mr-2 h-3 w-3" /> Copy Text
-                            </Button>
-                            <Button variant="outline" size="sm" className="flex-1 hover:border-primary hover:text-primary">
-                              <Share2 className="mr-2 h-3 w-3" /> Schedule
-                            </Button>
-                          </div>
-                        </CardContent>
-                      </Card>
-                    </motion.div>
+                {/* Weeks Tabs */}
+                <Tabs defaultValue="week-1" className="w-full">
+                  <TabsList className="grid w-full gap-2 grid-cols-2 md:grid-cols-4 mb-8">
+                    {content.weeks.map((week) => (
+                      <TabsTrigger key={`week-${week.weekNumber}`} value={`week-${week.weekNumber}`} className="text-xs md:text-sm">
+                        Week {week.weekNumber}
+                      </TabsTrigger>
+                    ))}
+                  </TabsList>
+
+                  {content.weeks.map((week) => (
+                    <TabsContent key={`week-${week.weekNumber}`} value={`week-${week.weekNumber}`} className="space-y-6">
+                      <div className="bg-muted/30 p-4 rounded-lg border border-border mb-6">
+                        <p className="text-sm text-muted-foreground font-medium">
+                          Week {week.weekNumber} Features <strong>{week.posts.length}</strong> social media posts across all major platforms
+                        </p>
+                      </div>
+
+                      {/* Platform Grid for this week */}
+                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {week.posts.map((post, idx) => (
+                          <motion.div
+                            key={`${week.weekNumber}-${post.platform}-${idx}`}
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: idx * 0.1 }}
+                          >
+                            <Card className="h-full flex flex-col hover:shadow-lg transition-shadow duration-300 border-l-4 border-l-muted hover:border-l-primary group overflow-hidden">
+                              {/* Platform Header */}
+                              <div className={`${platformColors[post.platform]} text-white px-4 py-3 flex items-center gap-2`}>
+                                {platformIcons[post.platform]}
+                                <span className="font-bold text-sm">{platformLabels[post.platform]}</span>
+                              </div>
+
+                              <CardHeader className="pb-3">
+                                <CardTitle className="text-lg font-heading text-foreground group-hover:text-primary transition-colors">
+                                  {post.title}
+                                </CardTitle>
+                                <div className="text-xs text-muted-foreground font-medium mt-2">
+                                  Best posted: {post.bestTime}
+                                </div>
+                              </CardHeader>
+
+                              <CardContent className="flex-1 flex flex-col gap-4">
+                                {/* Post Content */}
+                                <div className="bg-muted/40 p-3 rounded border border-border text-sm leading-relaxed whitespace-pre-wrap">
+                                  {post.content}
+                                </div>
+
+                                {/* Hashtags */}
+                                <div>
+                                  <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">Suggested Hashtags:</p>
+                                  <div className="flex flex-wrap gap-2">
+                                    {post.hashtags.map((tag) => (
+                                      <span key={tag} className="text-xs bg-primary/10 text-primary px-2.5 py-1 rounded-full border border-primary/20 font-medium">
+                                        {tag}
+                                      </span>
+                                    ))}
+                                  </div>
+                                </div>
+
+                                {/* Image/Video Prompt */}
+                                {post.imagePrompt && (
+                                  <div className="mt-auto pt-4 border-t border-border">
+                                    <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">Visual Idea:</p>
+                                    <div className="bg-accent/5 p-3 rounded text-xs text-muted-foreground italic border border-accent/20">
+                                      📷 {post.imagePrompt}
+                                    </div>
+                                  </div>
+                                )}
+
+                                {post.videoPrompt && (
+                                  <div className="mt-auto pt-4 border-t border-border">
+                                    <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">Video Idea:</p>
+                                    <div className="bg-accent/5 p-3 rounded text-xs text-muted-foreground italic border border-accent/20">
+                                      🎬 {post.videoPrompt}
+                                    </div>
+                                  </div>
+                                )}
+
+                                {/* Action Buttons */}
+                                <div className="flex gap-2 mt-4 pt-4 border-t border-border">
+                                  <Button variant="outline" size="sm" className="flex-1 hover:border-primary hover:text-primary text-xs">
+                                    <Copy className="mr-1 h-3 w-3" /> Copy
+                                  </Button>
+                                  <Button variant="outline" size="sm" className="flex-1 hover:border-primary hover:text-primary text-xs">
+                                    <Share2 className="mr-1 h-3 w-3" /> Schedule
+                                  </Button>
+                                </div>
+                              </CardContent>
+                            </Card>
+                          </motion.div>
+                        ))}
+                      </div>
+                    </TabsContent>
                   ))}
-                </div>
+                </Tabs>
               </div>
+
+              {/* Summary Stats */}
+              <Card className="bg-muted/30 border-2 border-border">
+                <CardContent className="p-6">
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                    <div>
+                      <div className="text-3xl font-heading font-bold text-primary">{content.weeks.length}</div>
+                      <p className="text-sm text-muted-foreground uppercase tracking-wide">Weeks Planned</p>
+                    </div>
+                    <div>
+                      <div className="text-3xl font-heading font-bold text-accent">{content.weeks.reduce((sum, w) => sum + w.posts.length, 0)}</div>
+                      <p className="text-sm text-muted-foreground uppercase tracking-wide">Total Posts</p>
+                    </div>
+                    <div>
+                      <div className="text-3xl font-heading font-bold text-secondary">{content.months.length}</div>
+                      <p className="text-sm text-muted-foreground uppercase tracking-wide">Months Covered</p>
+                    </div>
+                    <div>
+                      <div className="text-3xl font-heading font-bold text-primary">5</div>
+                      <p className="text-sm text-muted-foreground uppercase tracking-wide">Platforms</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
             </motion.div>
           ) : null}
         </AnimatePresence>
