@@ -10,7 +10,7 @@ import { Download, Share2, Copy, Sparkles, Facebook, Instagram, Youtube, Twitter
 import { motion, AnimatePresence } from "framer-motion";
 import heroBg from "@assets/generated_images/abstract_industrial_blueprint_background.png";
 
-type Platform = "facebook" | "instagram" | "tiktok" | "youtube" | "x";
+type Platform = "facebook" | "instagram" | "tiktok" | "youtube" | "x" | "twitter";
 
 interface SocialPost {
   id: number;
@@ -33,6 +33,7 @@ const platformIcons: Record<Platform, React.ReactNode> = {
   tiktok: <Sparkles className="h-4 w-4" />,
   youtube: <Youtube className="h-4 w-4" />,
   x: <Twitter className="h-4 w-4" />,
+  twitter: <Twitter className="h-4 w-4" />,
 };
 
 const platformLabels: Record<Platform, string> = {
@@ -41,6 +42,7 @@ const platformLabels: Record<Platform, string> = {
   tiktok: "TikTok",
   youtube: "YouTube",
   x: "X (Twitter)",
+  twitter: "X (Twitter)",
 };
 
 const platformColors: Record<Platform, string> = {
@@ -49,6 +51,7 @@ const platformColors: Record<Platform, string> = {
   tiktok: "bg-black",
   youtube: "bg-red-600",
   x: "bg-black",
+  twitter: "bg-black",
 };
 
 export default function Home() {
