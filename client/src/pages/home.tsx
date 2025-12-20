@@ -48,7 +48,7 @@ const platformLabels: Record<Platform, string> = {
 const platformColors: Record<Platform, string> = {
   facebook: "bg-blue-600",
   instagram: "bg-pink-600",
-  tiktok: "bg-black",
+  tiktok: "bg-[#25F4EE]",
   youtube: "bg-red-600",
   x: "bg-black",
   twitter: "bg-black",
