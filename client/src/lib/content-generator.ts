@@ -1507,6 +1507,76 @@ const contentDatabase: Record<Trade, Record<Quarter, ContentData>> = {
     Q2: { campaignTitle: "Spring Construction Boom", campaignDescription: "Deck, siding, and outdoor projects launch.", months: ["April", "May", "June"], weeks: [{ weekNumber: 1, posts: [{ platform: "facebook", title: "Deck Building Season Starts", content: "Spring weather = perfect for deck builds. Book now!", hashtags: ["#Deck", "#Spring"], bestTime: "Tue 10 AM" }, { platform: "instagram", title: "Outdoor Dreams Come True", content: "Deck building szn activated 🎨", hashtags: ["#Deck", "#Outdoor"], bestTime: "Wed 8 PM" }, { platform: "tiktok", title: "Deck Build Time-Lapse", content: "Watch your dream deck come to life.", hashtags: ["#Deck", "#TimeLapse"], bestTime: "Thu 6 PM" }, { platform: "youtube", title: "Spring Reno Timeline Planning", content: "When to book projects for summer completion.", hashtags: ["#Renovation", "#Planning"], bestTime: "Sat 2 PM" }, { platform: "x", title: "Siding Replacement Spring Special", content: "Refresh your home's look this spring. We're booking now!", hashtags: ["#Spring", "#Renovation"], bestTime: "Fri 9 AM" }] }] },
     Q3: { campaignTitle: "Summer Project Execution", campaignDescription: "Outdoor living upgrades in full swing.", months: ["July", "August", "September"], weeks: [{ weekNumber: 1, posts: [{ platform: "facebook", title: "Your Deck is Almost Ready", content: "Summer entertaining season arriving. Your outdoor space ready?", hashtags: ["#Outdoor", "#Summer"], bestTime: "Mon 10 AM" }, { platform: "instagram", title: "Summer Hosting Goals", content: "Backyard goals 🌞", hashtags: ["#Summer", "#Entertaining"], bestTime: "Tue 8 PM" }, { platform: "tiktok", title: "Outdoor Kitchen Tour", content: "This outdoor kitchen is making us jealous.", hashtags: ["#Outdoor", "#Kitchen"], bestTime: "Wed 6 PM" }, { platform: "youtube", title: "Outdoor Living Inspiration", content: "Amazing outdoor space designs for summer.", hashtags: ["#Outdoor", "#Inspiration"], bestTime: "Sun 3 PM" }, { platform: "x", title: "Pool Safety & Maintenance Tips", content: "Keep your pool safe and clean all summer long.", hashtags: ["#Pool", "#Summer"], bestTime: "Thu 9 AM" }] }] },
     Q4: { campaignTitle: "Holiday Home Refresh", campaignDescription: "Interior updates for holiday hosting.", months: ["October", "November", "December"], weeks: [{ weekNumber: 1, posts: [{ platform: "facebook", title: "Guest Room Remodel", content: "Family visiting for holidays? Perfect guest space needed!", hashtags: ["#Holiday", "#Renovation"], bestTime: "Tue 11 AM" }, { platform: "instagram", title: "Holiday Ready Home", content: "Your home about to be guest-ready ✨", hashtags: ["#Holiday", "#Home"], bestTime: "Wed 8 PM" }, { platform: "tiktok", title: "Quick Bathroom Upgrades", content: "Small changes = big impact for holiday guests.", hashtags: ["#Bathroom", "#Holiday"], bestTime: "Thu 5 PM" }, { platform: "youtube", title: "Holiday Hosting Home Prep", content: "Prepare your home for holiday entertaining.", hashtags: ["#Holiday", "#Entertaining"], bestTime: "Sat 4 PM" }, { platform: "x", title: "Flooring Upgrades for the Holidays", content: "New floors = easier cleaning and better looks for guests.", hashtags: ["#Holiday", "#Flooring"], bestTime: "Fri 10 AM" }] }] },
+  },
+  led: {
+    Q1: {
+      campaignTitle: "Energy Savings & Indoor Upgrades",
+      campaignDescription: "Smart LED retrofits for residential and commercial spaces - winter efficiency focus.",
+      months: ["January", "February", "March"],
+      weeks: [
+        {
+          weekNumber: 1,
+          posts: [
+            { platform: "facebook", title: "Replace Incandescent with LED - Save 75% on Lighting Bills! 💡", content: "🔦 Still using old incandescent bulbs? Time to switch!\n\nHere's what you're losing EVERY MONTH:\n❌ Incandescent: $40/month lighting costs\n✅ LED upgrade: $10/month\n\nPAY BACK in under 1 year. Then it's FREE light for 25+ years!\n\nWe install smart LED systems for residential & commercial.\n📞 Call for FREE energy audit!", hashtags: ["#LEDLighting", "#EnergySavings", "#SmartHome", "#BillsDown"], bestTime: "Mon 10 AM", imagePrompt: "Before/after comparison of incandescent vs LED bulbs with cost savings visualization" },
+            { platform: "instagram", title: "Your Lighting Bill Could Be HALF What It Is", content: "Old bulbs = $$$\nLED bulbs = 💰💰\n\nFact: LED uses 75% less energy. Your wallet will thank you! 🙌 DM to schedule a lighting audit 💡", hashtags: ["#LEDLighting", "#MoneySaving", "#SmartHome", "#EnergySmart"], bestTime: "Tue 8 PM", imagePrompt: "Elegant LED-lit modern living room compared to dim incandescent room" },
+            { platform: "tiktok", title: "How Much Are You Wasting on OLD Lightbulbs?", content: "That 60W incandescent bulb costs you $10/year just to run. LED? 75¢/year. That's $9.25 per bulb WASTED. How many bulbs in your home? 🤔", hashtags: ["#LEDTips", "#MoneyHack", "#EnergyEfficiency", "#SmartSpending"], bestTime: "Wed 6 PM", videoPrompt: "Quick calculation video showing cost difference between bulb types" },
+            { platform: "youtube", title: "Complete LED Retrofit Guide: Residential vs Commercial Installations", content: "Switching to LED? We break down everything: what types work best, installation costs, payback periods, commercial vs residential differences, and tax incentives you might qualify for!", hashtags: ["#LEDGuide", "#EnergyEfficiency", "#SmartHome", "#Savings"], bestTime: "Sat 2 PM", videoPrompt: "Comprehensive 10-minute guide with before/after installations" },
+            { platform: "x", title: "Commercial LED Conversion = 40% Energy Reduction 📊", content: "For businesses: LED upgrades typically cut lighting energy by 40-50%. With 24/7 operation, ROI hits in 18 months. Then it's pure savings. Let's talk numbers 📞 #LED #Commercial #SmartBusiness", hashtags: ["#LED", "#Commercial", "#ROI", "#Business"], bestTime: "Thu 9 AM" }
+          ]
+        }
+      ]
+    },
+    Q2: {
+      campaignTitle: "Spring Landscape & Outdoor Lighting",
+      campaignDescription: "Transform outdoor spaces with accent lighting and smart controls for residential and commercial properties.",
+      months: ["April", "May", "June"],
+      weeks: [
+        {
+          weekNumber: 1,
+          posts: [
+            { platform: "facebook", title: "Landscape Lighting: Curb Appeal at NIGHT 🌙", content: "Your home looks amazing during the day... what about at night? 🏠\n\n✨ Professional landscape LED lighting adds:\n• Security (motion sensors)\n• Curb appeal (+$5-15K home value)\n• Entertaining space ready\n• Safety on walkways\n\nWe design, install & maintain. Residential & Commercial. Free consultation! 🌿", hashtags: ["#LandscapeLighting", "#CurbAppeal", "#HomeValue", "#Security"], bestTime: "Tue 10 AM", imagePrompt: "Beautifully lit home exterior at night with uplighting and pathway lighting" },
+            { platform: "instagram", title: "Your Backyard is About to Look Amazing 🌟", content: "Landscape lighting = next level outdoor vibes ✨🏡 Perfect for summer entertaining. Check DM for portfolio! 🔗", hashtags: ["#LandscapeLighting", "#Outdoor", "#Spring", "#HomeGoals"], bestTime: "Wed 8 PM", imagePrompt: "Professional landscape lighting highlighting garden features" },
+            { platform: "tiktok", title: "The $200 Upgrade That Changed Our Home", content: "Installing outdoor accent lighting on our deck. Budget-friendly. Game-changing. 10/10 would light again 💡✨", hashtags: ["#DIY", "#Outdoor", "#HomeImprovement", "#Lighting"], bestTime: "Thu 6 PM", videoPrompt: "Time-lapse of outdoor lighting installation with final reveal" },
+            { platform: "youtube", title: "Professional Landscape Lighting Design & Installation", content: "We're installing a complete landscape lighting system for a residential property. See design planning, installation process, and how to use smart controls to manage lighting schedules.", hashtags: ["#LandscapeLighting", "#Outdoor", "#Design", "#DIY"], bestTime: "Sun 3 PM", videoPrompt: "Professional installation walkthrough with design elements explained" },
+            { platform: "x", title: "Commercial Property Managers: Outdoor LED = Lower Energy Bills + Better Security", content: "Commercial landscapes need security lighting. LED cuts that cost by 50%. Smart controls = automated dusk-to-dawn operation. Better security, better margins. 📊 #Commercial #LED #PropertyManagement", hashtags: ["#Commercial", "#LED", "#PropertyManagement", "#Security"], bestTime: "Fri 9 AM" }
+          ]
+        }
+      ]
+    },
+    Q3: {
+      campaignTitle: "Summer Entertainment & Patio Lighting",
+      campaignDescription: "RGB color-changing and smart lighting for summer entertaining and outdoor events.",
+      months: ["July", "August", "September"],
+      weeks: [
+        {
+          weekNumber: 1,
+          posts: [
+            { platform: "facebook", title: "Summer Entertaining = Smart Outdoor Lighting 🎉", content: "Hosting this summer? Here's what professional lighting does:\n\n🏖️ Set mood: Warm colors for cozy dinners\n🎵 Party mode: Color-changing RGB lights\n🔌 Smart control: Phone app from anywhere\n⏰ Auto-schedule: Turn on/off on your timeline\n🎭 Scene setting: Movie night? Dinner? Game day?\n\nWe install & program! Residential & Commercial. Let's make your space amazing!", hashtags: ["#OutdoorLighting", "#SmartHome", "#Entertaining", "#Summer"], bestTime: "Mon 10 AM", imagePrompt: "Elegant outdoor patio with warm ambient lighting and dining setup" },
+            { platform: "instagram", title: "Vibes: Unlocked 🎨✨", content: "Smart RGB lighting for outdoor entertaining. Match your mood, match your party. Control from your phone. We're obsessed. 🔥", hashtags: ["#OutdoorLighting", "#SmartHome", "#SummerVibes", "#Entertaining"], bestTime: "Tue 8 PM", imagePrompt: "Colorful RGB-lit outdoor entertainment space with guests" },
+            { platform: "tiktok", title: "Smart Patio Lighting Transformed Our Summer Entertaining", content: "Installed smart RGB lighting on our patio. Literally changes colors. Can control from phone. Summer entertaining = LEVELED UP 🎉✨", hashtags: ["#SmartHome", "#Outdoor", "#Lighting", "#GameChanger"], bestTime: "Wed 6 PM", videoPrompt: "Quick demo of color-changing lights with phone control" },
+            { platform: "youtube", title: "Smart RGB Outdoor Lighting System - Full Installation & Setup", content: "We're installing a complete smart lighting system with color-changing RGB capability, smartphone controls, and automation scheduling. See how it works and learn the installation process.", hashtags: ["#SmartLighting", "#Outdoor", "#Installation", "#Technology"], bestTime: "Sat 4 PM", videoPrompt: "Complete installation with app demonstration and automation setup" },
+            { platform: "x", title: "Restaurants & Bars: Programmable Outdoor Lighting = Better Ambiance + 30% Energy Savings", content: "Create mood scenes: warm/intimate for dinner service, bright/energetic for happy hour, color-changing for events. Smart scheduling cuts energy 30%. Better customer experience, better bottom line 📊 #Restaurant #Hospitality", hashtags: ["#Restaurant", "#Hospitality", "#LED", "#SmartBusiness"], bestTime: "Thu 9 AM" }
+          ]
+        }
+      ]
+    },
+    Q4: {
+      campaignTitle: "Holiday Lighting & Interior Upgrades",
+      campaignDescription: "Professional holiday displays and smart interior lighting for year-round comfort.",
+      months: ["October", "November", "December"],
+      weeks: [
+        {
+          weekNumber: 1,
+          posts: [
+            { platform: "facebook", title: "Professional Holiday Lighting Installation 🎄✨", content: "🎅 This holiday season, let PROFESSIONALS handle the lights!\n\nWhy hire us:\n✓ Safe installation (no ladder injuries!)\n✓ Professional design for maximum impact\n✓ Durable LED lights = 50K+ hour lifespan\n✓ Smart timers: turn on/off automatically\n✓ Weather-resistant & code compliant\n✓ Storage & maintenance included\n\nResidential & Commercial displays. Book now! Spots filling up! 🎁", hashtags: ["#HolidayLighting", "#Seasonal", "#SafeInstallation", "#Professional"], bestTime: "Tue 11 AM", imagePrompt: "Beautifully lit home exterior with professional holiday light display" },
+            { platform: "instagram", title: "Your House is About to Be the Neighborhood MVP 🏠✨", content: "Holiday lighting goals right here 🎄 Professional installation = zero stress. All the curb appeal. DM to book! 📍", hashtags: ["#HolidayLighting", "#HomeDecor", "#Seasonal", "#FestiveSeason"], bestTime: "Wed 8 PM", imagePrompt: "Stunning holiday light display with festive decorations" },
+            { platform: "tiktok", title: "We Installed Our Neighbors' Holiday Lights & They Look INSANE", content: "Professional holiday lighting setup. No ladder falls. No tangled cords. Just beautiful. This is the way. 🎄✨", hashtags: ["#HolidayLighting", "#HomeDecor", "#Professional", "#Seasonal"], bestTime: "Thu 5 PM", videoPrompt: "Time-lapse of holiday light installation with final reveal at dusk" },
+            { platform: "youtube", title: "Professional Holiday Light Installation: Design to Completion", content: "We design and install a complete professional holiday light display. See how we plan the layout, safety considerations, installation process, and smart timer setup for automatic on/off.", hashtags: ["#HolidayLighting", "#Installation", "#Professional", "#Seasonal"], bestTime: "Sat 4 PM", videoPrompt: "Professional installation walkthrough with design planning and final result" },
+            { platform: "x", title: "Corporate Holiday Displays: Professional LED Installation for Retail & Office Buildings", content: "Retail spaces need impressive holiday lighting. Our commercial installations: safe, energy-efficient, programmable, and stunning. Let customers know you're celebrating! 🎄 #Retail #Corporate #Holiday", hashtags: ["#Retail", "#Corporate", "#HolidayLighting", "#Business"], bestTime: "Fri 10 AM" }
+          ]
+        }
+      ]
+    }
   }
 };
 

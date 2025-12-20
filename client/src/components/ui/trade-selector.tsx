@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
-import { Hammer, Wrench, Zap, Thermometer, HardHat } from "lucide-react";
+import { Hammer, Wrench, Zap, Thermometer, HardHat, Lightbulb } from "lucide-react";
 
-export type Trade = "hvac" | "plumbing" | "electrical" | "gc";
+export type Trade = "hvac" | "plumbing" | "electrical" | "gc" | "led";
 
 interface TradeSelectorProps {
   selected: Trade;
@@ -13,6 +13,7 @@ const trades = [
   { id: "plumbing", label: "Plumbing", icon: Wrench },
   { id: "electrical", label: "Electrical", icon: Zap },
   { id: "gc", label: "General Contractor", icon: Hammer },
+  { id: "led", label: "LED Lighting", icon: Lightbulb },
 ] as const;
 
 export function TradeSelector({ selected, onSelect }: TradeSelectorProps) {
